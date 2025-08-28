@@ -1,0 +1,177 @@
+project-folder/
+│── index.html
+│── style.css
+│── script.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS + DOM Assignment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>JavaScript & DOM Manipulation Demo</h1>
+    <!-- Dark Mode Toggle -->
+    <button id="dark-mode-btn">Toggle Dark Mode</button>
+  </header>
+
+  <main>
+    <section>
+      <h2>Variables & Conditionals</h2>
+      <p id="age-message"></p>
+    </section>
+
+    <section>
+      <h2>Functions & Loops</h2>
+      <button onclick="showNumbers()">Show Numbers</button>
+      <ul id="number-list"></ul>
+    </section>
+
+    <section>
+      <h2>DOM Interactions</h2>
+      <button id="color-btn">Change Background</button>
+      <p id="text-change">Click the button below to change me!</p>
+      <button id="text-btn">Change Text</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My JS Assignment</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+header, footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+main {
+  padding: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+}
+
+/* 🌙 Dark Mode Styles */
+.dark-mode {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+.dark-mode header,
+.dark-mode footer {
+  background: #000;
+  color: #f1f1f1;
+}
+
+.dark-mode button {
+  background: #333;
+  color: #f1f1f1;
+}
+/* ===============================
+   PART 1: VARIABLES & CONDITIONALS
+   =============================== */
+let age = 20; // variable declaration
+
+if (age >= 18) {
+  document.getElementById("age-message").textContent = "You are an adult!";
+} else {
+  document.getElementById("age-message").textContent = "You are a minor!";
+}
+
+/* ===============================
+   PART 2: CUSTOM FUNCTIONS
+   =============================== */
+function multiply(a, b) {
+  return a * b;
+}
+
+function isEven(num) {
+  return num % 2 === 0 ? "Even" : "Odd";
+}
+
+/* ===============================
+   PART 3: LOOPS
+   =============================== */
+function showNumbers() {
+  const list = document.getElementById("number-list");
+  list.innerHTML = "";
+
+  // For loop
+  for (let i = 1; i <= 5; i++) {
+    const li = document.createElement("li");
+    li.textContent = `Number ${i} is ${isEven(i)}`;
+    list.appendChild(li);
+  }
+
+  // While loop
+  let count = 3;
+  while (count > 0) {
+    const li = document.createElement("li");
+    li.textContent = `Countdown: ${count}`;
+    list.appendChild(li);
+    count--;
+  }
+}
+
+/* ===============================
+   PART 4: DOM INTERACTIONS
+   =============================== */
+// Change background
+document.getElementById("color-btn").addEventListener("click", function () {
+  document.body.style.background =
+    document.body.style.background === "lightblue" ? "" : "lightblue";
+});
+
+// Change text content
+document.getElementById("text-btn").addEventListener("click", function () {
+  document.getElementById("text-change").textContent =
+    "The text has been changed!";
+});
+
+// Add new element
+const footer = document.querySelector("footer");
+const newPara = document.createElement("p");
+newPara.textContent = "This paragraph was added with JavaScript!";
+footer.appendChild(newPara);
+
+/* ===============================
+   PART 5: DARK MODE TOGGLE
+   =============================== */
+const darkModeBtn = document.getElementById("dark-mode-btn");
+
+darkModeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+
+  // Change button text dynamically
+  if (document.body.classList.contains("dark-mode")) {
+    darkModeBtn.textContent = "Light Mode ☀️";
+  } else {
+    darkModeBtn.textContent = "Dark Mode 🌙";
+  }
+});
